@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Additional custom styles for book application */
+@layer components {
+    .form-control {
+        @apply border border-gray-300 rounded px-3 py-2 text-base;
+    }
+
+    .form-control:focus {
+        @apply outline-none ring-2 ring-blue-400 border-blue-400;
+    }
+
+    .pagination {
+        @apply flex justify-center gap-2;
+    }
+
+    .pagination a,
+    .pagination span {
+        @apply px-3 py-2 rounded border border-gray-300 text-sm;
+    }
+
+    .pagination a:hover {
+        @apply bg-blue-50;
+    }
+
+    .pagination .active {
+        @apply bg-blue-500 text-white border-blue-500;
+    }
+
+    .pagination .disabled {
+        @apply text-gray-400 cursor-not-allowed;
+    }
+}
